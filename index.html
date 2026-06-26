@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DetailPro | Gestão de Estética Automotiva</title>
+    <!-- Carregamento direto da biblioteca de ícones -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Topbar com Indicadores -->
+        <header class="car-header">
+            <div class="brand-area">
+                <i class="fa-solid fa-car-burst brand-icon"></i>
+                <div>
+                    <h1>DetailPro</h1>
+                    <span class="subtitle">Studio de Estética Automotiva</span>
+                </div>
+            </div>
+            
+            <div class="status-cards">
+                <div class="mini-status border-neon">
+                    <span class="label">Pátio Atual</span>
+                    <span class="valor"><i class="fa-solid fa-car"></i> 8 Veículos</span>
+                </div>
+                <div class="mini-status border-green">
+                    <span class="label">Faturamento Mês</span>
+                    <span class="valor"><i class="fa-solid fa-wallet"></i> R$ 14.200</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Painel Central -->
+        <main class="dashboard-grid">
+            
+            <!-- Formulário de Entrada -->
+            <section class="carbon-card">
+                <div class="card-title">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <h2>Nova Ordem de Serviço</h2>
+                </div>
+                
+                <form id="form-servico">
+                    <div class="input-row-2">
+                        <div class="input-box">
+                            <label for="placa">Placa do Veículo</label>
+                            <div class="field-icon">
+                                <i class="fa-solid fa-id-card"></i>
+                                <input type="text" id="placa" placeholder="ABC1D23" maxlength="7" required style="text-transform: uppercase;">
+                            </div>
+                        </div>
+
+                        <div class="input-box">
+                            <label for="veiculo">Modelo / Marca</label>
+                            <div class="field-icon">
+                                <i class="fa-solid fa-car-side"></i>
+                                <input type="text" id="veiculo" placeholder="Ex: Golf GTI" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="servico">Serviço Solicitado</label>
+                        <div class="field-icon">
+                            <i class="fa-solid fa-spray-can-sparkles"></i>
+                            <select id="servico" required>
+                                <option value="">Selecione o serviço...</option>
+                                <option value="lavagem-tecnica">Lavagem Detalhada Técnica</option>
+                                <option value="polimento">Polimento Comercial</option>
+                                <option value="vitrificacao">Vitrificação de Pintura</option>
+                                <option value="higienizacao">Higienização Interna</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-row-2">
+                        <div class="input-box">
+                            <label for="preco">Valor do Serviço (R$)</label>
+                            <div class="field-icon">
+                                <i class="fa-solid fa-dollar-sign"></i>
+                                <input type="number" id="preco" step="0.01" placeholder="0,00" required>
+                            </div>
+                        </div>
+
+                        <div class="input-box">
+                            <label for="status-inicial">Status Inicial</label>
+                            <div class="field-icon">
+                                <i class="fa-solid fa-clock"></i>
+                                <select id="status-inicial" required>
+                                    <option value="aguardando">Aguardando</option>
+                                    <option value="em-andamento">Em Andamento</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-glow">
+                        <i class="fa-solid fa-circle-check"></i> Registrar Entrada
+                    </button>
+                </form>
+            </section>
+
+            <!-- Tabela de Fluxo de Caixa / Pátio -->
+            <section class="carbon-card">
+                <div class="table-header">
+                    <div class="card-title">
+                        <i class="fa-solid fa-list-check"></i>
+                        <h2>Controle de Fluxo / Pátio</h2>
+                    </div>
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="busca" placeholder="Buscar por placa ou veículo...">
+                    </div>
+                </div>
+
+                <div class="responsive-table">
+                    <table class="automotive-table">
+                        <thead>
+                            <tr>
+                                <th>Placa</th>
+                                <th>Veículo</th>
+                                <th>Serviço</th>
+                                <th>Preço</th>
+                                <th>Status</th>
+                                <th class="text-center">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-corpo">
+                            <tr>
+                                <td><span class="txt-placa">BRA2E24</span></td>
+                                <td class="txt-carro">Civic Touring</td>
+                                <td><span class="badge badge-yellow">Vitrificação</span></td>
+                                <td class="txt-price">R$ 1.200,00</td>
+                                <td><span class="status-tag tag-progress">Em Andamento</span></td>
+                                <td class="text-center">
+                                    <div class="actions">
+                                        <button type="button" class="btn-action edit" title="Editar"><i class="fa-solid fa-sliders"></i></button>
+                                        <button type="button" class="btn-action finish" title="Concluir"><i class="fa-solid fa-square-check"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="txt-placa">ABC3D45</span></td>
+                                <td class="txt-carro">Porsche Cayman S</td>
+                                <td><span class="badge badge-yellow">Polimento</span></td>
+                                <td class="txt-price">R$ 850,00</td>
+                                <td><span class="status-tag tag-waiting">Aguardando</span></td>
+                                <td class="text-center">
+                                    <div class="actions">
+                                        <button type="button" class="btn-action edit" title="Editar"><i class="fa-solid fa-sliders"></i></button>
+                                        <button type="button" class="btn-action finish" title="Concluir"><i class="fa-solid fa-square-check"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
